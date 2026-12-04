@@ -1,0 +1,257 @@
+<!--
+Template Name: Timecenter
+File Name: cart.html
+Author Name: ThemeVault
+Author URI: https://www.themevault.net/
+License URI: https://www.themevault.net/license/
+Version: 2.0
+-->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Timecenter</title>
+        <meta name="description" content="Your Timecenter shopping bag: review your watches, apply a gift voucher and see delivery before checkout.">
+        <link rel="icon" href="{% static 'images/favicon.png' %}"/>
+
+        <!-- Bootstrap 5, Font Awesome 6, then v1's own stylesheets in v1's order -->
+        <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+        <link href="{% static 'css/bs3-defaults.css' %}" rel="stylesheet">
+        <link href="{% static 'css/fontawesome.min.css' %}" rel="stylesheet">
+        <link href="{% static 'css/style.css' %}" rel="stylesheet">
+        <link href="{% static 'css/responsive.css' %}" rel="stylesheet">
+        <link href="{% static 'css/bs5-shim.css' %}" rel="stylesheet">
+        <link href="{% static 'css/_modern.css' %}" rel="stylesheet">
+        <link href="{% static 'css/design.css' %}" rel="stylesheet">
+    </head>
+    <body class="tv-preload">
+
+        <header class="tc-header">
+                <div class="tc-util">
+                    <div class="tc-wrap tc-util__row">
+                        <p class="tc-util__note"><i class="fas fa-shield-halved" aria-hidden="true"></i> Complimentary insured delivery &middot; Two-year warranty on every watch</p>
+                        <div class="tc-util__end">
+                            <div class="dropdown tc-util__pick">
+                                <button type="button" class="tc-util__btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">English</button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><button type="button" class="dropdown-item" data-tc-pick="English">English</button></li>
+                                    <li><button type="button" class="dropdown-item" data-tc-pick="Chinese">Chinese</button></li>
+                                    <li><button type="button" class="dropdown-item" data-tc-pick="French">French</button></li>
+                                    <li><button type="button" class="dropdown-item" data-tc-pick="Spanish">Spanish</button></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown tc-util__pick">
+                                <button type="button" class="tc-util__btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Rupees</button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><button type="button" class="dropdown-item" data-tc-pick="US Dollar">US Dollar</button></li>
+                                    <li><button type="button" class="dropdown-item" data-tc-pick="Rupees">Rupees</button></li>
+                                </ul>
+                            </div>
+                            <ul class="tc-social" aria-label="Timecenter on social media">
+                                <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+                                <li><a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
+                                <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                                <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <section class="main-nav-block tc-nav tc-nav--split">
+                    <nav class="navbar navbar-expand-lg tc-nav__bar" aria-label="Main">
+                        <div class="tc-wrap tc-nav__grid">
+                            <button type="button" class="navbar-toggler navbar-toggle tc-burger" data-bs-toggle="collapse" data-bs-target="#myNavbar" aria-controls="myNavbar" aria-expanded="false" aria-label="Open the menu">
+                                <span></span><span></span><span></span>
+                            </button>
+                            <div id="logo" class="tc-logo">
+                                <a href="index.html"><span class="tc-logo__name">Timecenter</span><span class="tc-logo__sub">Fine watches &middot; Est. 2017</span></a>
+                            </div>
+                            <div class="collapse navbar-collapse tc-nav__panel" id="myNavbar">
+                                <ul class="navbar-nav tc-menu tc-menu--left">
+                                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Category</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="product.html">Simple Watch</a></li>
+                                            <li><a class="dropdown-item" href="product.html">Ladies Watch</a></li>
+                                            <li><a class="dropdown-item" href="product.html">Gents Watch</a></li>
+                                            <li><a class="dropdown-item" href="product.html">Purity Watch</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav-item"><a class="nav-link" href="product-list.html">Shop</a></li>
+                                </ul>
+                                <ul class="navbar-nav tc-menu tc-menu--right">
+                                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                                </ul>
+                                <div class="tc-nav__extras">
+                                    <a href="login.html">Login</a><a href="register.html">Register</a>
+                                </div>
+                            </div>
+                            <div class="tc-tools">
+                                <button type="button" class="tc-tool" data-tc-search aria-expanded="false" aria-controls="tc-search" aria-label="Search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></button>
+                                <div class="dropdown tc-tool-wrap">
+                                    <button type="button" class="tc-tool" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account"><i class="far fa-user" aria-hidden="true"></i></button>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li><a class="dropdown-item" href="login.html">Login</a></li>
+                                        <li><a class="dropdown-item" href="register.html">Register</a></li>
+                                    </ul>
+                                </div>
+                                <a class="tc-tool" id="wishlist-total" href="wishlist.html" aria-label="Wishlist, 3 items"><i class="far fa-heart" aria-hidden="true"></i><span class="tc-count">3</span></a>
+                                <a class="tc-tool" href="cart.html" aria-label="Shopping bag, 2 items"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span class="tc-count">2</span></a>
+                            </div>
+                        </div>
+                    </nav>
+                    <div class="tc-search" id="tc-search" hidden>
+                        <form class="tc-wrap tc-search__form" action="product-list.html" role="search">
+                            <div class="input-group" id="search">
+                                <label class="visually-hidden" for="tc-search-q">Search watches</label>
+                                <input type="search" class="form-control search-box" id="tc-search-q" placeholder="Search by name, strap or movement" name="search">
+                                <button class="btn search-button" type="submit">Search</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+        </header>
+        <main id="tc-main">
+
+            <section class="tc-pagehead">
+                <div class="tc-wrap">
+                    <nav aria-label="Breadcrumb"><ul class="breadcrumb tc-crumbs"><li><a href="index.html" aria-label="Home"><i class="fas fa-house" aria-hidden="true"></i></a></li><li aria-current="page"><span>Shopping cart</span></li></ul></nav>
+
+                    <h1 class="tc-pagehead__title">Shopping Cart</h1>
+                    <p class="tc-pagehead__lead">Two watches, 0.00 kg. Delivery is insured and free.</p>
+                </div>
+                <div class="tc-ruler" aria-hidden="true"></div>
+            </section>
+            <div class="tc-wrap tc-cart cart-table" id="content">
+                <form class="tc-cart__form" action="cart.html">
+                    <div class="table-responsive">
+                        <table class="table tc-table tc-cart__table">
+                            <thead><tr><th scope="col"><span class="visually-hidden">Photo</span></th><th scope="col">Description</th><th scope="col">Model number</th><th scope="col">Quantity</th><th scope="col" class="text-end">Unit price</th><th scope="col" class="text-end">Total</th></tr></thead>
+                            <tbody>
+                                <tr data-tc-line data-tc-unit="290">
+                                    <td class="tc-cart__img"><a href="single-product.html"><img src="{% static 'images/img1.jpg' %}" alt="Aster Chronograph watch" width="400" height="400"></a></td>
+                                    <td class="tc-cart__desc" data-label="Description"><a class="tc-cart__name" href="single-product.html">Aster Chronograph</a><small>Reward points: 290</small><small class="tc-cart__model-sm">Model TC-AST-42</small></td>
+                                    <td class="tc-cart__model" data-label="Model">TC-AST-42</td>
+                                    <td class="tc-cart__qty" data-label="Quantity"><div class="tc-cart__qtyrow"><div class="tc-qty tc-qty--line"><button type="button" class="tc-qty__btn" data-tc-step="-1" aria-label="One fewer Aster Chronograph">&minus;</button><label class="visually-hidden" for="qty-0">Quantity of Aster Chronograph</label><input id="qty-0" type="number" min="1" max="9" value="1" inputmode="numeric"><button type="button" class="tc-qty__btn" data-tc-step="1" aria-label="One more Aster Chronograph">+</button></div><button class="tc-icon-btn tc-cart__upd" type="submit" aria-label="Update quantity"><i class="fas fa-arrows-rotate" aria-hidden="true"></i></button><button class="tc-icon-btn tc-cart__rm" type="button" data-tc-remove aria-label="Remove Aster Chronograph"><i class="fas fa-xmark" aria-hidden="true"></i></button></div></td>
+                                    <td class="tc-cart__unit text-end" data-label="Unit price">$290.00</td>
+                                    <td class="tc-cart__total text-end" data-label="Total" data-tc-total>$290.00</td>
+                                </tr>
+                                <tr data-tc-line data-tc-unit="210">
+                                    <td class="tc-cart__img"><a href="single-product.html"><img src="{% static 'images/pro7.jpg' %}" alt="Rosa Mesh 32 watch" width="400" height="400"></a></td>
+                                    <td class="tc-cart__desc" data-label="Description"><a class="tc-cart__name" href="single-product.html">Rosa Mesh 32</a><small>Reward points: 210</small><small class="tc-cart__model-sm">Model TC-ROS-32</small></td>
+                                    <td class="tc-cart__model" data-label="Model">TC-ROS-32</td>
+                                    <td class="tc-cart__qty" data-label="Quantity"><div class="tc-cart__qtyrow"><div class="tc-qty tc-qty--line"><button type="button" class="tc-qty__btn" data-tc-step="-1" aria-label="One fewer Rosa Mesh 32">&minus;</button><label class="visually-hidden" for="qty-1">Quantity of Rosa Mesh 32</label><input id="qty-1" type="number" min="1" max="9" value="1" inputmode="numeric"><button type="button" class="tc-qty__btn" data-tc-step="1" aria-label="One more Rosa Mesh 32">+</button></div><button class="tc-icon-btn tc-cart__upd" type="submit" aria-label="Update quantity"><i class="fas fa-arrows-rotate" aria-hidden="true"></i></button><button class="tc-icon-btn tc-cart__rm" type="button" data-tc-remove aria-label="Remove Rosa Mesh 32"><i class="fas fa-xmark" aria-hidden="true"></i></button></div></td>
+                                    <td class="tc-cart__unit text-end" data-label="Unit price">$210.00</td>
+                                    <td class="tc-cart__total text-end" data-label="Total" data-tc-total>$210.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+                <div class="tc-cart__below">
+                    <div class="tc-cart__next">
+                        <h2 class="tc-sub">What would you like to do next?</h2>
+                        <p>Choose if you have a discount code or reward points you want to use, or would like to estimate your delivery cost.</p>
+                        <div id="accordion" class="tc-acc">
+                            <div class="tc-acc__item">
+                                <h4 class="tc-acc__head"><a class="collapsed" data-bs-toggle="collapse" href="#collapse-coupon" role="button" aria-expanded="false" aria-controls="collapse-coupon">Use Coupon Code <i class="fas fa-angle-down" aria-hidden="true"></i></a></h4>
+                                <div class="collapse" id="collapse-coupon" data-bs-parent="#accordion"><form class="tc-acc__body tc-inline" data-tc-form="coupon" novalidate><div class="tc-field form-group required"><label class="form-label" for="input-coupon">Enter your coupon here <b class="tc-req" aria-hidden="true">*</b></label><input class="form-control" type="text" id="input-coupon" name="coupon" placeholder="e.g. AUTUMN40" required></div><button type="submit" class="tc-btn tc-btn--line" id="button-coupon">Apply coupon</button><p class="tc-note" role="status" aria-live="polite"></p></form></div>
+                            </div>
+                            <div class="tc-acc__item">
+                                <h4 class="tc-acc__head"><a class="collapsed" data-bs-toggle="collapse" href="#collapse-voucher" role="button" aria-expanded="false" aria-controls="collapse-voucher">Use Gift Certificate <i class="fas fa-angle-down" aria-hidden="true"></i></a></h4>
+                                <div class="collapse" id="collapse-voucher" data-bs-parent="#accordion"><form class="tc-acc__body tc-inline" data-tc-form="voucher" novalidate><div class="tc-field form-group required"><label class="form-label" for="input-voucher">Enter your gift certificate code here <b class="tc-req" aria-hidden="true">*</b></label><input class="form-control" type="text" id="input-voucher" name="voucher" placeholder="16-character code" required></div><button type="submit" class="tc-btn tc-btn--line" id="button-voucher">Apply gift certificate</button><p class="tc-note" role="status" aria-live="polite"></p></form></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tc-summary">
+                        <h2 class="tc-summary__title">Pricing details</h2>
+                        <table class="tc-summary__table">
+                            <tr><th scope="row">Sub total</th><td>$500.00</td></tr>
+                            <tr><th scope="row">Coupon discount</th><td>$0.00</td></tr>
+                            <tr><th scope="row">Gift voucher</th><td>$0.00</td></tr>
+                            <tr><th scope="row">Eco tax</th><td>$2.00</td></tr>
+                            <tr><th scope="row">VAT (20%)</th><td>$100.00</td></tr>
+                            <tr class="tc-summary__pay"><th scope="row">Amount payable</th><td>$602.00</td></tr>
+                        </table>
+                        <a class="tc-btn tc-btn--ink tc-summary__cta" href="checkout.html">Place order</a>
+                        <a class="tc-link" href="product.html">Continue shopping</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+            <footer class="tc-footer">
+                <div class="tc-zones" aria-label="Local time in our partner cities">
+                    <div class="tc-wrap tc-zones__row">
+                        <p class="tc-zones__label">Our watchmakers keep time in</p>
+                        <ul class="tc-zones__list">
+                            <li class="tc-zone" data-tz="Europe/Zurich"><span class="tc-zone__face" aria-hidden="true"><i class="tc-zone__h"></i><i class="tc-zone__m"></i></span><span class="tc-zone__city">Geneva</span><time class="tc-zone__time">--:--</time></li>
+                            <li class="tc-zone" data-tz="Europe/London"><span class="tc-zone__face" aria-hidden="true"><i class="tc-zone__h"></i><i class="tc-zone__m"></i></span><span class="tc-zone__city">London</span><time class="tc-zone__time">--:--</time></li>
+                            <li class="tc-zone" data-tz="America/New_York"><span class="tc-zone__face" aria-hidden="true"><i class="tc-zone__h"></i><i class="tc-zone__m"></i></span><span class="tc-zone__city">New York</span><time class="tc-zone__time">--:--</time></li>
+                            <li class="tc-zone" data-tz="Asia/Kolkata"><span class="tc-zone__face" aria-hidden="true"><i class="tc-zone__h"></i><i class="tc-zone__m"></i></span><span class="tc-zone__city">Mumbai</span><time class="tc-zone__time">--:--</time></li>
+                            <li class="tc-zone" data-tz="Asia/Tokyo"><span class="tc-zone__face" aria-hidden="true"><i class="tc-zone__h"></i><i class="tc-zone__m"></i></span><span class="tc-zone__city">Tokyo</span><time class="tc-zone__time">--:--</time></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tc-wrap tc-footer__main">
+                    <div class="tc-footer__about">
+                        <a class="tc-footer__logo" href="index.html">Timecenter</a>
+                        <p>An independent watch boutique. Every piece is inspected, regulated and boxed by hand before it leaves our workshop.</p>
+                        <address>12 Clockmaker's Row, Mumbai 400001<br><a href="tel:+912240001234">+91 22 4000 1234</a> &middot; <a href="mailto:hello@timecenter.example">hello@timecenter.example</a></address>
+                        <ul class="tc-social tc-social--foot" aria-label="Timecenter on social media">
+                            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+                            <li><a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
+                            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-block"><h4>INFORMATION <i class="fas fa-angle-up" aria-hidden="true"></i></h4>
+                        <ul class="list-unstyled">
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html#delivery">Delivery Information</a></li>
+                            <li><a href="contact.html#privacy">Privacy Policy</a></li>
+                            <li><a href="contact.html#terms">Terms &amp; Conditions</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-block"><h4>EXTRAS <i class="fas fa-angle-up" aria-hidden="true"></i></h4>
+                        <ul class="list-unstyled">
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="contact.html#returns">Returns</a></li>
+                            <li><a href="contact.html#sitemap">Site Map</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-block"><h4>SERVICE <i class="fas fa-angle-up" aria-hidden="true"></i></h4>
+                        <ul class="list-unstyled">
+                            <li><a href="index.html#tc-brands">Brands</a></li>
+                            <li><a href="contact.html#gifts">Gift Vouchers</a></li>
+                            <li><a href="contact.html#affiliates">Affiliates</a></li>
+                            <li><a href="product.html">Specials</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-block"><h4>MY ACCOUNT <i class="fas fa-angle-up" aria-hidden="true"></i></h4>
+                        <ul class="list-unstyled">
+                            <li><a href="login.html">My Account</a></li>
+                            <li><a href="login.html">Order History</a></li>
+                            <li><a href="wishlist.html">Wish List</a></li>
+                            <li><a href="index.html#tc-newsletter">Newsletter</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tc-footer__base">
+                    <div class="tc-wrap tc-footer__base-row">
+                        <!--Do not remove Backlink from footer of the template. To remove it you can purchase the Backlink !-->
+                        <p>&copy; <span id="tv-year">2026</span> Timecenter. All rights reserved. Designed by <a href="https://www.themevault.net/timecenter-watch-ecommerce-web-template" target="_blank">ThemeVault.</a></p>
+                        <p class="tc-footer__pay" aria-label="Payment methods we accept"><i class="fab fa-cc-visa" aria-hidden="true"></i><i class="fab fa-cc-mastercard" aria-hidden="true"></i><i class="fab fa-cc-amex" aria-hidden="true"></i><i class="fab fa-cc-paypal" aria-hidden="true"></i></p>
+                    </div>
+                </div>
+            </footer>
+            <button type="button" id="back-to-top" aria-label="Back to top"><i class="fas fa-angle-up" aria-hidden="true"></i></button>
+
+
+        <script src="{% static 'js/bootstrap.bundle.min.js' %}" defer></script>
+        <script src="{% static 'js/main.js' %}" defer></script>
+    </body>
+</html>

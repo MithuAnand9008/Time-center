@@ -1,0 +1,428 @@
+```django
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% if product %}{{ product.name }}{% else %}Timecenter{% endif %}</title>
+    <meta name="description" content="Shop quality watches at Timecenter.">
+
+    <link rel="icon" href="{% static 'images/favicon.png' %}">
+
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bs3-defaults.css' %}" rel="stylesheet">
+    <link href="{% static 'css/fontawesome.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <link href="{% static 'css/responsive.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bs5-shim.css' %}" rel="stylesheet">
+    <link href="{% static 'css/_modern.css' %}" rel="stylesheet">
+    <link href="{% static 'css/design.css' %}" rel="stylesheet">
+</head>
+
+<body class="tv-preload">
+
+<header class="tc-header">
+    <div class="tc-util">
+        <div class="tc-wrap tc-util__row">
+            <p class="tc-util__note">
+                <i class="fas fa-shield-halved"></i>
+                Complimentary insured delivery · Two-year warranty on every watch
+            </p>
+            <div class="tc-util__end">
+                <div class="dropdown tc-util__pick">
+                    <button type="button" class="tc-util__btn dropdown-toggle"
+                            data-bs-toggle="dropdown">English</button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><button class="dropdown-item">English</button></li>
+                        <li><button class="dropdown-item">Chinese</button></li>
+                        <li><button class="dropdown-item">French</button></li>
+                        <li><button class="dropdown-item">Spanish</button></li>
+                    </ul>
+                </div>
+
+                <div class="dropdown tc-util__pick">
+                    <button type="button" class="tc-util__btn dropdown-toggle"
+                            data-bs-toggle="dropdown">Rupees</button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><button class="dropdown-item">US Dollar</button></li>
+                        <li><button class="dropdown-item">Rupees</button></li>
+                    </ul>
+                </div>
+
+                <ul class="tc-social">
+                    <li><a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a></li>
+                    <li><a href="https://twitter.com/"><i class="fab fa-twitter"></i></a></li>
+                    <li><a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a></li>
+                    <li><a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <section class="main-nav-block tc-nav tc-nav--split">
+        <nav class="navbar navbar-expand-lg tc-nav__bar">
+            <div class="tc-wrap tc-nav__grid">
+
+                <button type="button" class="navbar-toggler navbar-toggle tc-burger"
+                        data-bs-toggle="collapse" data-bs-target="#myNavbar">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <div id="logo" class="tc-logo">
+                    <a href="{% url 'index' %}">
+                        <span class="tc-logo__name">Timecenter</span>
+                        <span class="tc-logo__sub">Fine watches · Est. 2017</span>
+                    </a>
+                </div>
+
+                <div class="collapse navbar-collapse tc-nav__panel" id="myNavbar">
+                    <ul class="navbar-nav tc-menu tc-menu--left">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'index' %}">Home</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#"
+                               data-bs-toggle="dropdown">Category</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'product-list' %}?category=Simple%20Watch">Simple Watch</a></li>
+                                <li><a class="dropdown-item" href="{% url 'product-list' %}?category=Ladies%20Watch">Ladies Watch</a></li>
+                                <li><a class="dropdown-item" href="{% url 'product-list' %}?category=Gents%20Watch">Gents Watch</a></li>
+                                <li><a class="dropdown-item" href="{% url 'product-list' %}?category=Purity%20Watch">Purity Watch</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'product-list' %}">Shop</a>
+                        </li>
+                    </ul>
+
+                    <ul class="navbar-nav tc-menu tc-menu--right">
+                        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+
+                    <div class="tc-nav__extras">
+                        <a href="{% url 'login' %}">Login</a>
+                        <a href="{% url 'register' %}">Register</a>
+                    </div>
+                </div>
+
+                <div class="tc-tools">
+                    <button type="button" class="tc-tool" data-tc-search
+                            aria-label="Search">
+                        <i class="fas fa-magnifying-glass"></i>
+                    </button>
+
+                    <a class="tc-tool" href="{% url 'wishlist' %}" aria-label="Wishlist">
+                        <i class="far fa-heart"></i>
+                    </a>
+
+                    <a class="tc-tool" href="{% url 'cart' %}" aria-label="Shopping bag">
+                        <i class="fas fa-bag-shopping"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="tc-search" id="tc-search" hidden>
+            <form class="tc-wrap tc-search__form" action="{% url 'product-list' %}" method="get">
+                <div class="input-group" id="search">
+                    <input type="search" class="form-control search-box"
+                           placeholder="Search watches" name="search">
+                    <button class="btn search-button" type="submit">Search</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</header>
+
+<main id="tc-main">
+
+    <section class="tc-pagehead">
+        <div class="tc-wrap">
+            <nav aria-label="Breadcrumb">
+                <ul class="breadcrumb tc-crumbs">
+                    <li><a href="{% url 'index' %}"><i class="fas fa-house"></i></a></li>
+                    <li><a href="{% url 'product-list' %}">Watches</a></li>
+                    <li aria-current="page">
+                        <span>{{ product.name }}</span>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="tc-ruler"></div>
+    </section>
+
+    <div class="tc-wrap tc-pdp" id="content">
+        <div class="tc-pdp__grid">
+
+            <div class="product-gallery tc-gallery">
+                <div class="tc-gallery__stage">
+                    <a class="tc-zoom" id="zoom_01"
+                       href="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/large1/image1.jpg' %}{% endif %}"
+                       aria-label="Open the large photo">
+
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}"
+                                 data-zoom-image="{{ product.image.url }}"
+                                 alt="{{ product.name }}" width="640" height="640">
+                        {% else %}
+                            <img src="{% static 'images/small1/image1.jpg' %}"
+                                 data-zoom-image="{% static 'images/large1/image1.jpg' %}"
+                                 alt="{{ product.name }}" width="640" height="640">
+                        {% endif %}
+
+                        <span class="tc-zoom__lens" aria-hidden="true"></span>
+                    </a>
+
+                    <p class="tc-gallery__hint">
+                        <i class="fas fa-magnifying-glass-plus"></i>
+                        Hover to zoom · click to enlarge
+                    </p>
+                </div>
+            </div>
+
+            <div class="product_page-right tc-buy">
+                <p class="tc-buy__house">Timecenter</p>
+
+                <h1 class="tc-buy__name">{{ product.name }}</h1>
+
+                <p class="tc-stars tc-buy__rating" aria-label="Product rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </p>
+
+                <div class="price-section">
+                    <h2 class="price-p tc-buy__price">₹{{ product.price }}</h2>
+                    <span class="tc-buy__tax">Tax included · insured delivery</span>
+                </div>
+
+                <ul class="list-unstyled product-section tc-buy__facts">
+                    <li><span>Product code</span> {{ product.sku|default:"TC-WATCH" }}</li>
+                    <li><span>Availability</span>
+                        {% if product.stock > 0 %}
+                            <span class="check-stock">In stock</span>
+                        {% else %}
+                            <span>Out of stock</span>
+                        {% endif %}
+                    </li>
+                </ul>
+
+                <dl class="tc-buy__specs">
+                    <div>
+                        <dt>Category</dt>
+                        <dd>{{ product.category|default:"Watch" }}</dd>
+                    </div>
+                    <div>
+                        <dt>Brand</dt>
+                        <dd>{{ product.brand|default:"Timecenter" }}</dd>
+                    </div>
+                </dl>
+
+                {% if product.stock > 0 %}
+                <form id="product" class="tc-buy__form"
+                      method="POST"
+                      action="{% url 'add_to_cart' product.id %}">
+
+                    {% csrf_token %}
+
+                    <div class="tc-qty">
+                        <label for="input-quantity">Qty</label>
+
+                        <button type="button" class="tc-qty__btn"
+                                data-tc-step="-1" aria-label="One fewer">−</button>
+
+                        <input type="number" name="quantity" value="1"
+                               min="1" max="{{ product.stock }}"
+                               id="input-quantity" inputmode="numeric">
+
+                        <button type="button" class="tc-qty__btn"
+                                data-tc-step="1" aria-label="One more">+</button>
+                    </div>
+
+                    <button id="button-cart" type="submit"
+                            class="tc-btn tc-btn--ink tc-buy__cart">
+                        Add to bag
+                    </button>
+
+                    <div class="product-button tc-buy__icons">
+                        <a class="tc-icon-btn" href="{% url 'add_to_wishlist' product.id %}"
+                           aria-label="Save to wishlist">
+                            <i class="far fa-heart"></i>
+                        </a>
+                    </div>
+                </form>
+                {% else %}
+                    <p>Currently out of stock.</p>
+                {% endif %}
+
+                <ul class="tc-buy__promise">
+                    <li><i class="fas fa-truck-fast"></i> Free insured delivery</li>
+                    <li><i class="fas fa-shield-halved"></i> Two-year Timecenter warranty</li>
+                    <li><i class="fas fa-rotate-left"></i> 30-day returns, unworn</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="product-tab-part tc-tabs">
+            <ul role="tablist" class="nav nav-tabs tc-tabs__list">
+                <li class="active" role="presentation">
+                    <a class="active" role="tab" href="#tab-description"
+                       data-bs-toggle="tab">Description</a>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+                <div class="tab-pane active show tc-tabs__pane"
+                     id="tab-description" role="tabpanel">
+                    <div class="tc-prose">
+                        <p class="tc-prose__lead">{{ product.description }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="tc-related">
+            <header class="tc-head">
+                <span class="tc-head__mark"></span>
+                <h2><span>You may also like</span></h2>
+                <p class="tc-head__lead">Explore more watches from Timecenter.</p>
+            </header>
+
+            <div class="tc-grid">
+                {% for item in related_products %}
+                <article class="tc-card">
+                    <div class="tc-card__frame">
+                        <a class="tc-card__media"
+                           href="{% url 'product' item.slug %}">
+                            {% if item.image %}
+                                <img src="{{ item.image.url }}" alt="{{ item.name }}"
+                                     width="800" height="800" loading="lazy">
+                            {% else %}
+                                <img src="{% static 'images/pro10.jpg' %}"
+                                     alt="{{ item.name }}" width="800" height="800">
+                            {% endif %}
+                        </a>
+                    </div>
+
+                    <div class="tc-card__body">
+                        <h3 class="tc-card__name">
+                            <a href="{% url 'product' item.slug %}">{{ item.name }}</a>
+                        </h3>
+
+                        <p class="tc-card__price">₹{{ item.price }}</p>
+
+                        <div class="tc-card__acts">
+                            <a class="tc-link"
+                               href="{% url 'product' item.slug %}">View product</a>
+
+                            <form method="POST"
+                                  action="{% url 'add_to_cart' item.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="tc-icon-btn"
+                                        aria-label="Add {{ item.name }} to bag">
+                                    <i class="fas fa-bag-shopping"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+                {% empty %}
+                    <p>No related watches available.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="tc-footer">
+    <div class="tc-zones">
+        <div class="tc-wrap tc-zones__row">
+            <p class="tc-zones__label">Our watchmakers keep time in</p>
+            <ul class="tc-zones__list">
+                <li class="tc-zone" data-tz="Europe/Zurich">
+                    <span class="tc-zone__city">Geneva</span>
+                    <time class="tc-zone__time">--:--</time>
+                </li>
+                <li class="tc-zone" data-tz="Europe/London">
+                    <span class="tc-zone__city">London</span>
+                    <time class="tc-zone__time">--:--</time>
+                </li>
+                <li class="tc-zone" data-tz="America/New_York">
+                    <span class="tc-zone__city">New York</span>
+                    <time class="tc-zone__time">--:--</time>
+                </li>
+                <li class="tc-zone" data-tz="Asia/Kolkata">
+                    <span class="tc-zone__city">Mumbai</span>
+                    <time class="tc-zone__time">--:--</time>
+                </li>
+                <li class="tc-zone" data-tz="Asia/Tokyo">
+                    <span class="tc-zone__city">Tokyo</span>
+                    <time class="tc-zone__time">--:--</time>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="tc-wrap tc-footer__main">
+        <div class="tc-footer__about">
+            <a class="tc-footer__logo" href="{% url 'index' %}">Timecenter</a>
+            <p>An independent watch boutique. Every piece is inspected, regulated and boxed by hand before it leaves our workshop.</p>
+            <address>
+                12 Clockmaker's Row, Mumbai 400001<br>
+                <a href="tel:+912240001234">+91 22 4000 1234</a>
+                ·
+                <a href="mailto:hello@timecenter.example">hello@timecenter.example</a>
+            </address>
+        </div>
+
+        <div class="footer-block">
+            <h4>INFORMATION</h4>
+            <ul class="list-unstyled">
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'contact' %}">Delivery Information</a></li>
+                <li><a href="{% url 'contact' %}">Privacy Policy</a></li>
+                <li><a href="{% url 'contact' %}">Terms &amp; Conditions</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-block">
+            <h4>EXTRAS</h4>
+            <ul class="list-unstyled">
+                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                <li><a href="{% url 'contact' %}">Returns</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-block">
+            <h4>SERVICE</h4>
+            <ul class="list-unstyled">
+                <li><a href="{% url 'product-list' %}">Specials</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-block">
+            <h4>MY ACCOUNT</h4>
+            <ul class="list-unstyled">
+                <li><a href="{% url 'login' %}">My Account</a></li>
+                <li><a href="{% url 'my-orders' %}">Order History</a></li>
+                <li><a href="{% url 'wishlist' %}">Wish List</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="tc-footer__base">
+        <div class="tc-wrap tc-footer__base-row">
+            <p>
+                &copy; <span id="tv-year">2026</span> Timecenter.
+                All rights reserved. Designed by
+                <a href="https://www.themevault.net/timecenter-watch-ecommerce-web-template"
+                   target="_blank">ThemeVault.</a>
+            </p>
+            <p class="tc-footer

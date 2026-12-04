@@ -1,0 +1,238 @@
+
+{% load static %}
+<!--
+Template Name: Timecenter
+File Name: contact.html
+Author Name: ThemeVault
+Author URI: https://www.themevault.net/
+License URI: https://www.themevault.net/license/
+Version: 2.0
+-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contact Us | Timecenter</title>
+        <meta name="description" content="Contact Timecenter by phone, e-mail or the form. Delivery, returns, gift vouchers and servicing: a watchmaker replies within one working day.">
+        <link rel="icon" href="{% static 'images/favicon.png' %}"/>
+
+        <!-- Bootstrap 5, Font Awesome 6, then v1's own stylesheets in v1's order -->
+        <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+        <link href="{% static 'css/bs3-defaults.css' %}" rel="stylesheet">
+        <link href="{% static 'css/fontawesome.min.css' %}" rel="stylesheet">
+        <link href="{% static 'css/style.css' %}" rel="stylesheet">
+        <link href="{% static 'css/responsive.css' %}" rel="stylesheet">
+        <link href="{% static 'css/bs5-shim.css' %}" rel="stylesheet">
+        <link href="{% static 'css/_modern.css' %}" rel="stylesheet">
+        <link href="{% static 'css/design.css' %}" rel="stylesheet">
+    </head>
+    <body class="tv-preload">
+
+        <header class="tc-header">
+                <div class="tc-util">
+                    <div class="tc-wrap tc-util__row">
+                        <p class="tc-util__note"><i class="fas fa-shield-halved" aria-hidden="true"></i> Complimentary insured delivery &middot; Two-year warranty on every watch</p>
+                        <div class="tc-util__end">
+                            <div class="dropdown tc-util__pick">
+                                <button type="button" class="tc-util__btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">English</button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><button type="button" class="dropdown-item" data-tc-pick="English">English</button></li>
+                                    <li><button type="button" class="dropdown-item" data-tc-pick="Chinese">Chinese</button></li>
+                                    <li><button type="button" class="dropdown-item" data-tc-pick="French">French</button></li>
+                                    <li><button type="button" class="dropdown-item" data-tc-pick="Spanish">Spanish</button></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown tc-util__pick">
+                                <button type="button" class="tc-util__btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Rupees</button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><button type="button" class="dropdown-item" data-tc-pick="US Dollar">US Dollar</button></li>
+                                    <li><button type="button" class="dropdown-item" data-tc-pick="Rupees">Rupees</button></li>
+                                </ul>
+                            </div>
+                            <ul class="tc-social" aria-label="Timecenter on social media">
+                                <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+                                <li><a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
+                                <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                                <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <section class="main-nav-block tc-nav tc-nav--split">
+                    <nav class="navbar navbar-expand-lg tc-nav__bar" aria-label="Main">
+                        <div class="tc-wrap tc-nav__grid">
+                            <button type="button" class="navbar-toggler navbar-toggle tc-burger" data-bs-toggle="collapse" data-bs-target="#myNavbar" aria-controls="myNavbar" aria-expanded="false" aria-label="Open the menu">
+                                <span></span><span></span><span></span>
+                            </button>
+                            <div id="logo" class="tc-logo">
+                                <a href="{% url 'index' %}"><span class="tc-logo__name">Timecenter</span><span class="tc-logo__sub">Fine watches &middot; Est. 2017</span></a>
+                            </div>
+                            <div class="collapse navbar-collapse tc-nav__panel" id="myNavbar">
+                                <ul class="navbar-nav tc-menu tc-menu--left">
+                                    <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Category</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="{% url 'product' %}">Simple Watch</a></li>
+                                            <li><a class="dropdown-item" href="{% url 'product' %}">Ladies Watch</a></li>
+                                            <li><a class="dropdown-item" href="{% url 'product' %}">Gents Watch</a></li>
+                                            <li><a class="dropdown-item" href="{% url 'product' %}">Purity Watch</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav-item"><a class="nav-link" href="{% url 'product_list' %}">Shop</a></li>
+                                </ul>
+                                <ul class="navbar-nav tc-menu tc-menu--right">
+                                    <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+                                    <li class="active nav-item"><a class="nav-link active" href="{% url 'contact' %}" aria-current="page">Contact</a></li>
+                                </ul>
+                                <div class="tc-nav__extras">
+                                    <a href="{% url 'login' %}">Login</a><a href="{% url 'register' %}">Register</a>
+                                </div>
+                            </div>
+                            <div class="tc-tools">
+                                <button type="button" class="tc-tool" data-tc-search aria-expanded="false" aria-controls="tc-search" aria-label="Search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></button>
+                                <div class="dropdown tc-tool-wrap">
+                                    <button type="button" class="tc-tool" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account"><i class="far fa-user" aria-hidden="true"></i></button>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li><a class="dropdown-item" href="{% url 'login' %}">Login</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'register' %}">Register</a></li>
+                                    </ul>
+                                </div>
+                                <a class="tc-tool" id="wishlist-total" href="{% url 'wishlist' %}" aria-label="Wishlist, 3 items"><i class="far fa-heart" aria-hidden="true"></i><span class="tc-count">3</span></a>
+                                <a class="tc-tool" href="{% url 'cart' %}" aria-label="Shopping bag, 2 items"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span class="tc-count">2</span></a>
+                            </div>
+                        </div>
+                    </nav>
+                    <div class="tc-search" id="tc-search" hidden>
+                        <form class="tc-wrap tc-search__form" action="{% url 'product_list' %}" role="search">
+                            <div class="input-group" id="search">
+                                <label class="visually-hidden" for="tc-search-q">Search watches</label>
+                                <input type="search" class="form-control search-box" id="tc-search-q" placeholder="Search by name, strap or movement" name="search">
+                                <button class="btn search-button" type="submit">Search</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+        </header>
+        <main id="tc-main">
+
+            <section class="tc-pagehead">
+                <div class="tc-wrap">
+                    <nav aria-label="Breadcrumb"><ul class="breadcrumb tc-crumbs"><li><a href="{% url 'index' %}" aria-label="Home"><i class="fas fa-house" aria-hidden="true"></i></a></li><li aria-current="page"><span>Contact</span></li></ul></nav>
+                    <p class="tc-pagehead__kicker">Contact us</p>
+                    <h1 class="tc-pagehead__title">Talk to a watchmaker</h1>
+                    <p class="tc-pagehead__lead">Questions about a watch, a service or an order: we reply within one working day.</p>
+                </div>
+                <div class="tc-ruler" aria-hidden="true"></div>
+            </section>
+            <div class="tc-wrap tc-contact">
+                <div class="tc-contact__grid">
+                    <form class="tc-form tc-form--wide tc-contact__form" data-tc-form="contact" novalidate>
+                        <h2 class="tc-sub">Send us a message</h2>
+                        <div class="tc-field form-group tc-field--half required"><label class="form-label" for="contact-name">Your name <b class="tc-req" aria-hidden="true">*</b></label><input class="form-control" type="text" id="contact-name" name="name" autocomplete="name" required></div><div class="tc-field form-group tc-field--half required"><label class="form-label" for="contact-email">E-mail <b class="tc-req" aria-hidden="true">*</b></label><input class="form-control" type="email" id="contact-email" name="email" autocomplete="email" required></div>
+                        <div class="tc-field form-group tc-field--half"><label class="form-label" for="contact-phone">Telephone</label><input class="form-control" type="tel" id="contact-phone" name="phone" autocomplete="tel"></div><div class="tc-field form-group tc-field--half required"><label class="form-label" for="contact-topic">Topic <b class="tc-req" aria-hidden="true">*</b></label><select class="form-control" id="contact-topic" name="topic" required><option value="">Please select</option><option>Choosing a watch</option><option>An order</option><option>Servicing or repair</option><option>Returns</option><option>Gift vouchers</option><option>Something else</option></select></div>
+                        <div class="tc-field form-group"><label class="form-label" for="contact-order">Order number (if you have one)</label><input class="form-control" type="text" id="contact-order" name="order" placeholder="TC-"></div>
+                        <div class="tc-field form-group required"><label class="form-label" for="contact-message">Message <b class="tc-req" aria-hidden="true">*</b></label><textarea class="form-control" id="contact-message" name="message" rows="6" placeholder="Tell us about the watch, your wrist size, or what went wrong." required></textarea></div>
+                        <button type="submit" class="tc-btn tc-btn--ink">Send message</button>
+                        <p class="tv-form-note tc-note" role="status" aria-live="polite"></p>
+                    </form>
+                    <aside class="tc-contact__card">
+                        <div class="tc-contact__dial"><svg class="tc-bezel" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle cx="200" cy="200" r="196" class="tc-bezel__rim"/><circle cx="200" cy="200" r="168" class="tc-bezel__inner"/><line x1="200" y1="6" x2="200" y2="30" transform="rotate(0 200 200)" class="tc-bezel__major"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(6 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(12 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(18 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(24 200 200)" class="tc-bezel__minor"/><line x1="200" y1="6" x2="200" y2="30" transform="rotate(30 200 200)" class="tc-bezel__major"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(36 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(42 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(48 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(54 200 200)" class="tc-bezel__minor"/><line x1="200" y1="6" x2="200" y2="30" transform="rotate(60 200 200)" class="tc-bezel__major"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(66 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(72 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(78 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(84 200 200)" class="tc-bezel__minor"/><line x1="200" y1="6" x2="200" y2="30" transform="rotate(90 200 200)" class="tc-bezel__major"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(96 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(102 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(108 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(114 200 200)" class="tc-bezel__minor"/><line x1="200" y1="6" x2="200" y2="30" transform="rotate(120 200 200)" class="tc-bezel__major"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(126 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(132 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(138 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(144 200 200)" class="tc-bezel__minor"/><line x1="200" y1="6" x2="200" y2="30" transform="rotate(150 200 200)" class="tc-bezel__major"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(156 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(162 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(168 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(174 200 200)" class="tc-bezel__minor"/><line x1="200" y1="6" x2="200" y2="30" transform="rotate(180 200 200)" class="tc-bezel__major"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(186 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(192 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(198 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(204 200 200)" class="tc-bezel__minor"/><line x1="200" y1="6" x2="200" y2="30" transform="rotate(210 200 200)" class="tc-bezel__major"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(216 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(222 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(228 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(234 200 200)" class="tc-bezel__minor"/><line x1="200" y1="6" x2="200" y2="30" transform="rotate(240 200 200)" class="tc-bezel__major"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(246 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(252 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(258 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(264 200 200)" class="tc-bezel__minor"/><line x1="200" y1="6" x2="200" y2="30" transform="rotate(270 200 200)" class="tc-bezel__major"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(276 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(282 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(288 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(294 200 200)" class="tc-bezel__minor"/><line x1="200" y1="6" x2="200" y2="30" transform="rotate(300 200 200)" class="tc-bezel__major"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(306 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(312 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(318 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(324 200 200)" class="tc-bezel__minor"/><line x1="200" y1="6" x2="200" y2="30" transform="rotate(330 200 200)" class="tc-bezel__major"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(336 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(342 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(348 200 200)" class="tc-bezel__minor"/><line x1="200" y1="8" x2="200" y2="18" transform="rotate(354 200 200)" class="tc-bezel__minor"/><g class="tc-bezel__hand"><line x1="200" y1="4" x2="200" y2="40"/><circle cx="200" cy="40" r="3.2"/></g></svg><p><span>Open today</span><strong>10:00 &ndash; 19:00</strong></p></div>
+                        <dl class="tc-contact__list">
+                            <div><dt>Showroom &amp; workshop</dt><dd>12 Clockmaker's Row<br>Fort, Mumbai 400001</dd></div>
+                            <div><dt>Telephone</dt><dd><a href="tel:+912240001234">+91 22 4000 1234</a></dd></div>
+                            <div><dt>E-mail</dt><dd><a href="mailto:hello@timecenter.example">hello@timecenter.example</a></dd></div>
+                            <div><dt>Hours</dt><dd>Monday &ndash; Saturday, 10:00 &ndash; 19:00<br>Sunday by appointment</dd></div>
+                        </dl>
+                    </aside>
+                </div>
+                <section class="tc-care" id="sitemap">
+                    <header class="tc-head"><span class="tc-head__mark" aria-hidden="true"></span><h2><span>Customer care</span></h2><p class="tc-head__lead">The short answers. For anything else, send us a message above.</p></header>
+                    <div class="tc-care__grid">
+                        <section class="tc-care__item" id="delivery"><h3>Delivery information</h3><p>Every order ships insured and signed-for. Metro cities in 2&ndash;4 working days, the rest of India in 3&ndash;6, and international orders in 5&ndash;9. Express next-day delivery is available at checkout for $18.</p></section>
+                        <section class="tc-care__item" id="returns"><h3>Returns</h3><p>Changed your mind? Return an unworn watch with its tags and box within 30 days for a full refund. We send a prepaid, insured courier to collect it.</p></section>
+                        <section class="tc-care__item" id="privacy"><h3>Privacy policy</h3><p>We collect only what we need to deliver and service your watch, never sell your details, and delete account data on request. Payments are handled by our card processor; we never see your full card number.</p></section>
+                        <section class="tc-care__item" id="terms"><h3>Terms &amp; conditions</h3><p>Prices include tax. Pre-order pieces are charged when they ship. The two-year warranty covers the movement and manufacturing faults; it does not cover straps, glass damage or water entry after the crown was left open.</p></section>
+                        <section class="tc-care__item" id="gifts"><h3>Gift vouchers</h3><p>Vouchers from $50 to $1,000, sent by email or in a printed card with your message. Valid for three years against any watch, strap or service.</p></section>
+                        <section class="tc-care__item" id="affiliates"><h3>Affiliates</h3><p>Write about watches? Our affiliate programme pays 6% on referred orders, with a 30-day cookie. Email us with a link to your site.</p></section>
+                    </div>
+                    <nav class="tc-sitemap" aria-label="Site map"><h3>Site map</h3><ul>
+                        <li><a href="{% url 'index' %}">Home</a></li><li><a href="{% url 'product' %}">Watch collection</a></li><li><a href="{% url 'product_list' %}">All watches</a></li><li><a href="{% url 'single_product' %}">Halden 38 Automatic</a></li><li><a href="{% url 'about' %}">About</a></li><li><a href="{% url 'cart' %}">Shopping cart</a></li><li><a href="{% url 'checkout' %}">Checkout</a></li><li><a href="{% url 'wishlist' %}">Wishlist</a></li><li><a href="{% url 'login' %}">Login</a></li><li><a href="{% url 'register' %}">Register</a></li><li><a href="{% url 'forgot_password' %}">Forgot password</a></li>
+                    </ul></nav>
+                </section>
+            </div>
+        </main>
+            <footer class="tc-footer">
+                <div class="tc-zones" aria-label="Local time in our partner cities">
+                    <div class="tc-wrap tc-zones__row">
+                        <p class="tc-zones__label">Our watchmakers keep time in</p>
+                        <ul class="tc-zones__list">
+                            <li class="tc-zone" data-tz="Europe/Zurich"><span class="tc-zone__face" aria-hidden="true"><i class="tc-zone__h"></i><i class="tc-zone__m"></i></span><span class="tc-zone__city">Geneva</span><time class="tc-zone__time">--:--</time></li>
+                            <li class="tc-zone" data-tz="Europe/London"><span class="tc-zone__face" aria-hidden="true"><i class="tc-zone__h"></i><i class="tc-zone__m"></i></span><span class="tc-zone__city">London</span><time class="tc-zone__time">--:--</time></li>
+                            <li class="tc-zone" data-tz="America/New_York"><span class="tc-zone__face" aria-hidden="true"><i class="tc-zone__h"></i><i class="tc-zone__m"></i></span><span class="tc-zone__city">New York</span><time class="tc-zone__time">--:--</time></li>
+                            <li class="tc-zone" data-tz="Asia/Kolkata"><span class="tc-zone__face" aria-hidden="true"><i class="tc-zone__h"></i><i class="tc-zone__m"></i></span><span class="tc-zone__city">Mumbai</span><time class="tc-zone__time">--:--</time></li>
+                            <li class="tc-zone" data-tz="Asia/Tokyo"><span class="tc-zone__face" aria-hidden="true"><i class="tc-zone__h"></i><i class="tc-zone__m"></i></span><span class="tc-zone__city">Tokyo</span><time class="tc-zone__time">--:--</time></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tc-wrap tc-footer__main">
+                    <div class="tc-footer__about">
+                        <a class="tc-footer__logo" href="{% url 'index' %}">Timecenter</a>
+                        <p>An independent watch boutique. Every piece is inspected, regulated and boxed by hand before it leaves our workshop.</p>
+                        <address>12 Clockmaker's Row, Mumbai 400001<br><a href="tel:+912240001234">+91 22 4000 1234</a> &middot; <a href="mailto:hello@timecenter.example">hello@timecenter.example</a></address>
+                        <ul class="tc-social tc-social--foot" aria-label="Timecenter on social media">
+                            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+                            <li><a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
+                            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-block"><h4>INFORMATION <i class="fas fa-angle-up" aria-hidden="true"></i></h4>
+                        <ul class="list-unstyled">
+                            <li><a href="{% url 'about' %}">About Us</a></li>
+                            <li><a href="{% url 'contact' %}#delivery">Delivery Information</a></li>
+                            <li><a href="{% url 'contact' %}#privacy">Privacy Policy</a></li>
+                            <li><a href="{% url 'contact' %}#terms">Terms &amp; Conditions</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-block"><h4>EXTRAS <i class="fas fa-angle-up" aria-hidden="true"></i></h4>
+                        <ul class="list-unstyled">
+                            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                            <li><a href="{% url 'contact' %}#returns">Returns</a></li>
+                            <li><a href="{% url 'contact' %}#sitemap">Site Map</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-block"><h4>SERVICE <i class="fas fa-angle-up" aria-hidden="true"></i></h4>
+                        <ul class="list-unstyled">
+                            <li><a href="{% url 'index' %}#tc-brands">Brands</a></li>
+                            <li><a href="{% url 'contact' %}#gifts">Gift Vouchers</a></li>
+                            <li><a href="{% url 'contact' %}#affiliates">Affiliates</a></li>
+                            <li><a href="{% url 'product' %}">Specials</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-block"><h4>MY ACCOUNT <i class="fas fa-angle-up" aria-hidden="true"></i></h4>
+                        <ul class="list-unstyled">
+                            <li><a href="{% url 'login' %}">My Account</a></li>
+                            <li><a href="{% url 'login' %}">Order History</a></li>
+                            <li><a href="{% url 'wishlist' %}">Wish List</a></li>
+                            <li><a href="{% url 'index' %}#tc-newsletter">Newsletter</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tc-footer__base">
+                    <div class="tc-wrap tc-footer__base-row">
+                        <!--Do not remove Backlink from footer of the template. To remove it you can purchase the Backlink !-->
+                        <p>&copy; <span id="tv-year">2026</span> Timecenter. All rights reserved. Designed by <a href="https://www.themevault.net/timecenter-watch-ecommerce-web-template" target="_blank">ThemeVault.</a></p>
+                        <p class="tc-footer__pay" aria-label="Payment methods we accept"><i class="fab fa-cc-visa" aria-hidden="true"></i><i class="fab fa-cc-mastercard" aria-hidden="true"></i><i class="fab fa-cc-amex" aria-hidden="true"></i><i class="fab fa-cc-paypal" aria-hidden="true"></i></p>
+                    </div>
+                </div>
+            </footer>
+            <button type="button" id="back-to-top" aria-label="Back to top"><i class="fas fa-angle-up" aria-hidden="true"></i></button>
+
+
+        <script src="{% static 'js/bootstrap.bundle.min.js' %}" defer></script>
+        <script src="{% static 'js/main.js' %}" defer></script>
+    </body>
+</html>
